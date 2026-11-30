@@ -55,6 +55,8 @@
 name: Publish
 
 on:
+  # Manual start from the Actions tab, publishes the version in package.json
+  workflow_dispatch:
   push:
     tags:
       # Matches 0.1.0, 1.2.3, 2.0.0-rc.1, etc.
@@ -73,10 +75,10 @@ jobs:
       contents: read
 
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
 
       - name: Set up Node.js
-        uses: actions/setup-node@v4
+        uses: actions/setup-node@v7
         with:
           node-version: 'lts/*'
           cache: 'npm'
@@ -97,3 +99,5 @@ jobs:
           npm run release
         env:
           NPM_TOKEN: ${{ secrets.NPM_TOKEN }}
+          # Shows the trusted publishing (OIDC) exchange in the log
+          NPM_CONFIG_LOGLEVEL: verbose
