@@ -1,0 +1,20 @@
+{
+	"node": "@3f8h/n8n-nodes-woodwing-assets-6.woodwingAssets6",
+	"nodeVersion": "1.0",
+	"codexVersion": "1.0",
+	"categories": [
+		"Data & Storage"
+	],
+	"resources": {
+		"credentialDocumentation": [
+			{
+				"url": "https://github.com/3f8h-net/n8n-nodes-woodwing-assets-6#credentials"
+			}
+		],
+		"primaryDocumentation": [
+			{
+				"url": "https://github.com/3f8h-net/n8n-nodes-woodwing-assets-6#readme"
+			}
+		]
+	}
+}

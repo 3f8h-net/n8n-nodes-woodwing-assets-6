@@ -1,0 +1,62 @@
+# Local n8n test instances for this node (OrbStack / Docker Desktop).
+# Both run permanently side by side with separate data volumes:
+#
+#   n8n v2 (stable)   https://n8n-v2.orb.local   (port 5678)   container n8n-v2
+#   n8n v3 (rc)       https://n8n-v3.orb.local   (port 5679)   container n8n-v3
+#
+# Open the editors through the OrbStack hostnames, not through localhost:5678 and
+# localhost:5679. Browsers share cookies between ports of the same host, so the
+# login of one instance would overwrite the login of the other.
+#
+#   npm run dev:docker              start both, rebuild on change, reload the node
+#   docker compose up -d            start both without the watch loop
+#   docker compose pull && docker compose up -d    update the images
+#   docker compose logs -f n8n-v3   watch one instance
+#   docker compose stop             stop (workflows/credentials survive in the volumes)
+#
+# The project folder is bind-mounted read-only and n8n loads dist/ from it as a
+# custom extension. Mount the folder, not dist/ itself: `npm run build` deletes
+# and recreates dist/, which would detach a direct mount. The official
+# image cannot file-watch bind mounts, so N8N_DEV_RELOAD only enables the
+# POST /rest/dev/reload endpoint, which scripts/dev-docker.sh calls after each
+# successful compile. Refresh the editor page to see changed parameters.
+#
+# Never point both services at the same volume: n8n only migrates a database
+# forward, so a v3 start would make the data unreadable for v2.
+x-n8n-common: &n8n-common
+  restart: unless-stopped
+  environment:
+    N8N_CUSTOM_EXTENSIONS: /home/node/woodwing-assets-6/dist
+    N8N_DEV_RELOAD: 'true'
+    N8N_SECURE_COOKIE: 'false'
+    N8N_RUNNERS_ENABLED: 'true'
+    N8N_LOG_LEVEL: info
+    GENERIC_TIMEZONE: Europe/Berlin
+    TZ: Europe/Berlin
+
+services:
+  n8n-v2:
+    <<: *n8n-common
+    image: docker.n8n.io/n8nio/n8n:stable
+    container_name: n8n-v2
+    ports:
+      - '5678:5678'
+    volumes:
+      - n8n_data:/home/node/.n8n
+      - .:/home/node/woodwing-assets-6:ro
+
+  n8n-v3:
+    <<: *n8n-common
+    image: docker.n8n.io/n8nio/n8n:v3-rc
+    container_name: n8n-v3
+    ports:
+      - '5679:5678'
+    volumes:
+      - n8n_v3_data:/home/node/.n8n
+      - .:/home/node/woodwing-assets-6:ro
+
+volumes:
+  n8n_data:
+    name: n8n_v2_data
+  n8n_v3_data:
+    name: n8n_v3_data

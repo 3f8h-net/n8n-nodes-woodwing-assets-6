@@ -1,0 +1,68 @@
+{
+	"name": "@3f8h/n8n-nodes-woodwing-assets-6",
+	"version": "1.2.1",
+	"description": "n8n community node for WoodWing Assets Server 6: search, upload, update and download assets, by 3f8h.net / electronic publishing.",
+	"license": "MIT",
+	"engines": {
+		"node": ">=20"
+	},
+	"homepage": "https://github.com/3f8h-net/n8n-nodes-woodwing-assets-6#readme",
+	"keywords": [
+		"n8n-community-node-package",
+		"woodwing",
+		"assets",
+		"DAM",
+		"WoodWing Assets 6",
+		"digital-asset-management",
+		"3f8h.net / electronic publishing"
+	],
+	"author": {
+		"name": "Sebastian Nafroth",
+		"email": "office@3f8h.net",
+		"url": "https://3f8h.net"
+	},
+	"repository": {
+		"type": "git",
+		"url": "git+https://github.com/3f8h-net/n8n-nodes-woodwing-assets-6.git"
+	},
+	"bugs": {
+		"email": "support@3f8h.net"
+	},
+	"publishConfig": {
+		"access": "public"
+	},
+	"scripts": {
+		"build": "n8n-node build",
+		"build:watch": "tsc --watch",
+		"dev": "n8n-node dev",
+		"dev:docker": "sh scripts/dev-docker.sh",
+		"lint": "n8n-node lint",
+		"lint:fix": "n8n-node lint --fix",
+		"release": "n8n-node release",
+		"prepublishOnly": "n8n-node prerelease"
+	},
+	"files": [
+		"dist"
+	],
+	"n8n": {
+		"n8nNodesApiVersion": 1,
+		"strict": true,
+		"credentials": [
+			"dist/credentials/WoodwingAssetsApi.credentials.js"
+		],
+		"nodes": [
+			"dist/nodes/WoodwingAssets/WoodwingAssets6.node.js"
+		]
+	},
+	"devDependencies": {
+		"@n8n/node-cli": "*",
+		"@types/node": "^24.10.0",
+		"eslint": "9.39.4",
+		"prettier": "3.8.3",
+		"release-it": "20.2.0",
+		"typescript": "5.9.3"
+	},
+	"peerDependencies": {
+		"n8n-workflow": "*"
+	}
+}
