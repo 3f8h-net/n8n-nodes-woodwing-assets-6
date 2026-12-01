@@ -125,7 +125,7 @@ export class WoodwingAssetsApi implements ICredentialType {
 				type: 'responseSuccessBody',
 				properties: {
 					key: 'loginSuccess',
-					value: true,
+					value: false,
 					message: 'Login failed: Invalid credentials or server URL',
 				},
 			},

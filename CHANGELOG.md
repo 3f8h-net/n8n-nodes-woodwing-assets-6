@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.3.1
+
+### Fixed
+- The credential test reported "Couldn't connect with these settings" although the login worked. Workflows were not affected
+
 ## 1.3.0
 
 ### Changed
