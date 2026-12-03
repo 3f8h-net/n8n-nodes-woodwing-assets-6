@@ -28,7 +28,7 @@ Developed and maintained by [3f8h.net / electronic publishing](https://3f8h.net)
 
 | Operation | What it does |
 | --- | --- |
-| Login | Log in explicitly and return the auth token and server version, for example for HTTP Request nodes |
+| Login | Check the connection and return the server version. The session token is not returned |
 
 Field-level help is available in the node itself: every parameter has a description in the n8n editor. The underlying API is documented in the [WoodWing Assets REST API reference](https://helpcenter.woodwing.com/hc/en-us/sections/360008455892-APIs-REST).
 
@@ -119,6 +119,11 @@ WoodWing Assets 6 (Download as ZIP: Folder Path) → Read/Write Files from Disk
 ### Logging
 
 Every operation writes a start and a result line to the n8n log, prefixed with `[3f8h.net WoodWing Assets 6]`. Enable **Debug to Console** on a node to add request details, tagged `[DEBUG]`. Usernames and passwords are never logged, auth tokens only in shortened form.
+
+## Upgrading to 1.4.0
+
+- The Login operation no longer returns `authToken`. Node output is stored in execution data and passed to every following node, so a live session token does not belong there. Login still returns `success`, `message` and `serverVersion`.
+- Workflows that passed `authToken` from Login to an HTTP Request node need their own authentication in that node. All operations of this node keep working without changes.
 
 ## Upgrading from 1.2.x
 

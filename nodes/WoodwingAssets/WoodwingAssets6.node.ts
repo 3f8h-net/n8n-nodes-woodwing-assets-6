@@ -198,8 +198,8 @@ export class WoodwingAssets6 implements INodeType {
 					{
 						name: 'Login',
 						value: 'login',
-						description: 'Log in to WoodWing Assets Server and return the auth token and server version, for example for HTTP Request nodes',
-						action: 'Log in to server',
+						description: 'Check the connection to WoodWing Assets Server and return the server version',
+						action: 'Check the connection to the server',
 					},
 				],
 				default: 'login',
@@ -1343,8 +1343,7 @@ export class WoodwingAssets6 implements INodeType {
 						);
 					}
 
-					// Store the authToken and serverVersion for successful login
-					const authToken = response.authToken;
+					// The session token stays inside the credential and is never returned
 					const serverVersion = response.serverVersion;
 
 					debugLog('Login successful');
@@ -1359,7 +1358,6 @@ export class WoodwingAssets6 implements INodeType {
 						json: {
 							success: true,
 							message: 'Successfully authenticated with WoodWing Assets Server',
-							authToken: authToken,
 							serverVersion: serverVersion,
 						},
 						...(passThroughBinary && items[i].binary && { binary: items[i].binary }),

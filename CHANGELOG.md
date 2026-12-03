@@ -1,5 +1,13 @@
 # Changelog
 
+## 1.4.0
+
+### Removed
+- **Breaking:** the Login operation no longer returns `authToken`, in all node versions. A session token in the node output ends up in execution data and in every following node. Login still returns `success`, `message` and `serverVersion`. Workflows that passed the token to an HTTP Request node need their own authentication in that node
+
+### Fixed
+- The codex file names node version 2.0
+
 ## 1.3.1
 
 ### Fixed
