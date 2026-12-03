@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.4.1
+
+- No functional changes. Published so that the n8n verification review runs against the fixes from 1.4.0
+
 ## 1.4.0
 
 ### Removed
